@@ -1,0 +1,51 @@
+AI Prompt Log — CelLab (Deliverable 2)
+
+Agentul utilizat: Antigravity AI Coding Assistant 
+
+Promptul 1:
+Avem deja documentul de planificare al echipei in care este stabilita clar impartirea pe roluri, iar eu ma ocup de partea Persoanei 3, adica starea initiala, simularea pe mai multi pasi, salvarea si reluarea starilor pe disc, plus scriptul de demo. Am nevoie sa parcurgem cerintele din tema si sa stabilim exact interfetele tehnice pentru fisierele mele: cum preiau structurile de date validate de la Persoana 1, cum trimit starea la motorul Persoanei 2 si cum ne asiguram ca bucatile din etapele urmatoare, cum sunt questions.py pentru Faza 2 sau agentii pentru Faza 3, raman doar ca schelet pentru moment, ca sa respectam intocmai planul si sa nu scriem cod in afara livrabilului curent.
+
+Raspunsul AI (rezumat):
+AI-ul a confirmat alinierea cu planul de echipa si a detaliat specificatiile tehnice pentru modulele Persoanei 3: crearea Generatiei 0 in initial_state.py, coordonarea buclei de simulare in simulation.py, persistenta in storage.py, interfata demo.py, dependentele si suita de teste. S-a stabilit ca interfetele de intrare sa lucreze direct cu dictionarele furnizate de loaderul Persoanei 1, iar la fiecare pas sa fie apelat motorul de celule al Persoanei 2. Totodata, s-a agreat ca fisierul questions.py sa ramana un simplu modul placeholder documentat pentru Faza 2, iar logica dedicata agentilor sa fie lasata pentru Faza 3, pastrand o delimitare curata a muncii.
+
+Promptul 2:
+Am nevoie sa facem modulul cellab/initial_state.py ca sa generam Generatia 0 a universului celular conform planului nostru. Primim dictionarele gata validate de la Persoana 1 si trebuie sa construim matricea NumPy pentru celule suportand modurile fill, random cu proportii pe stari, manual dintr-o matrice de simboluri si pattern plasat la o anumita coordonata, plus matricile pentru variabilele numerice continue. Vreau ca totul sa foloseasca codurile numerice ale automatului si generatorul aleator primit ca parametru.
+
+Raspunsul AI (rezumat):
+AI-ul a creat fisierul cellab/initial_state.py cu functia principala de generare a starii 0. S-a realizat transpunerea starilor in coduri numerice intregi conform specificatiilor loaderului, s-a folosit selectia ponderata pentru modul random si s-au gestionat corect decuparea si suprapunerea de sabloane pentru modul pattern. Pentru valorile continue au fost implementate modurile constant cu puncte individuale suprascrise, random pe un interval numeric si manual, rezultatul fiind un dictionar complet pregatit pentru simulare.
+
+Promptul 3:
+Am nevoie de modulul cellab/simulation.py pentru a rula simularea pe un numar de generatii. In cerinte scrie clar ca trebuie sa avem un singur generator de numere aleatoare creat la inceput pe baza seed-ului si pasat mai departe, fara ca alte module sa-si creeze propriul random. In plus, functia de run trebuie sa tina cont de modul de stocare cerut in experiment, fie ca e all, last sau every, ca sa nu incarcam memoria aiurea daca simularea este lunga.
+
+Raspunsul AI (rezumat):
+AI-ul a implementat logica din cellab/simulation.py, definind functia step care apeleaza motorul celulelor sau semnaleaza curat ca agentii apartin fazei urmatoare, precum si functia run care coordoneaza evolutia in timp. A fost garantat ciclul unic de viata pentru generatorul aleator NumPy creat la nivel inalt si pasat motorului la fiecare pas, iar stocarea starilor a fost optimizata conform cerintei: salvare completa, retinerea doar a starii finale pentru economie de memorie sau salvare periodica la intervalul specificat.
+
+Promptul 4:
+Am nevoie sa facem modulul cellab/storage.py pentru stocarea pe disc si continuarea simularilor. Vreau ca la finalul unei rulari sa se creeze un folder in directorul runs unde sa salvam copiile experiment.json si automaton.json, starile comprimate binar intr-un fisier npz, ultima stare separat si un fisier meta.json. Ca sa putem garanta ca la reluarea cu resume simularea continua exact la fel chiar si pe automate probabilistice, trebuie sa salvam si sa restauram starea interna completa a generatorului de numere aleatoare.
+
+Raspunsul AI (rezumat):
+AI-ul a construit modulul cellab/storage.py pentru salvarea si incarcarea simularilor din foldere unice etichetate cu data si contor. Matricile au fost arhivate compact folosind compresia binara NumPy, iar pentru a asigura reproductibilitatea absoluta a fost implementata serializarea starii interne a BitGenerator-ului PCG64 in fisierul meta.json, permitand functiei de resume sa reconstituie generatorul aleator in aceeasi stare exacta si sa continue rularea fara deviatii.
+
+Promptul 5:
+Am nevoie de scriptul demo.py care sa fie interfata noastra principala in consola pentru Faza 1. Vreau sa poata primi ca argument calea catre un experiment sau sa ruleze pe cel implicit, sa valideze fisierele cu loaderul de la Persoana 1, sa afiseze evolutia in terminal si sa deschida un grafic cu Matplotlib. De asemenea, vreau sa includem un test de recuperare care sa ruleze 10 pasi, sa salveze, sa reia si sa compare rezultatul cu o rulare directa de 20 de pasi, ca sa demonstram ca persistenta functioneaza perfect.
+
+Raspunsul AI (rezumat):
+AI-ul a realizat scriptul demo.py, integrand validarea din loaderul Persoanei 1 si parsarea argumentelor din linia de comanda. A fost adaugat testul automat de recuperare a starii care verifica egalitatea matriceala intre o rulare fragmentata cu reluare si una continua, afisand mesajul de confirmare, iar pentru reprezentarea vizuala a fost construit panoul Matplotlib care selecteaza maximum 12 cadre reprezentative din evolutia grilei si salveaza imaginea finala in folderul de run.
+
+Promptul 6:
+Am nevoie sa punem in requirements.txt versiunea fixa de NumPy pe care o folosim toti in echipa, adica 2.3.5, plus Matplotlib, ca sa nu avem probleme de compatibilitate intre medii. Dupa asta, am nevoie sa scriem teste unitare in tests/test_p3_phase1.py care sa testeze tot ce am facut eu la Persoana 3: starea initiala, modurile de stocare, reluarea simularii si tratarea erorilor cand se dau date gresite sau numar negativ de generatii.
+
+Raspunsul AI (rezumat):
+AI-ul a fixat versiunea numpy==2.3.5 si biblioteca matplotlib in fisierul requirements.txt si a dezvoltat fisierul tests/test_p3_phase1.py. Suita cuprinde 7 teste unitare axate pe functionalitatile Persoanei 3, acoperind generarea corecta a grilelor pentru toate modurile celulare, scenariile de stocare, validarea testului de reluare a simularii si verificarea aruncarii exceptiilor la parametri invalizi, toate trecand cu succes alaturi de restul testelor din proiect.
+
+Promptul 7:
+La analiza pe SonarQube am primit cateva avertismente pe codul meu: zice ca numarul de generatii citit din fisier controleaza buclele fara o verificare de limita superioara in simulation.py si demo.py, si ca instantiez generatoare aleatoare fara seed in storage.py. Am nevoie sa rezolvam problemele astea punand o limita maxima rezonabila si un seed explicit, dar fara sa lasi comentarii prin cod care sa pomeneasca de Sonar.
+
+Raspunsul AI (rezumat):
+AI-ul a actualizat codul din cellab/simulation.py, cellab/storage.py si demo.py introducand o limita superioara de siguranta pentru numarul de generatii, eliminand riscul de bucle infinite provocate de date nevalidate. De asemenea, toate apelurile de creare a generatoarelor aleatoare au primit un seed numeric explicit, inclusiv la restaurarea starii din fisier, iar comentariile explicite ce faceau trimitere la unealta de analiza au fost eliminate, pastrand doar logica de protectie curata.
+
+Promptul 8: 
+Cand rulez demo.py, fereastra cu desenele se deschide si se inchide aproape instant, intr-o secunda, si nu apuc sa vad nimic sau sa folosesc uneltele de zoom. Am nevoie ca fereastra sa ramana deschisa pana cand decid eu sa o inchid manual, iar imaginea generata sa fie salvata automat ca evolution.png in folderul de run ca sa o putem folosi direct la raport si prezentare.
+
+Raspunsul AI (rezumat):
+AI-ul a modificat functia de afisare din demo.py, inlocuind pauza temporizata cu apelul blocant obisnuit care lasa fereastra deschisa pentru explorare pana la inchiderea de catre utilizator. Totodata, a fost adaugata instructiunea de salvare pe disc a graficului sub denumirea evolution.png in directorul rularii curente inainte de deschiderea ferestrei, mentinand in acelasi timp compatibilitatea cu mediile de executie de tip consola sau testare automata.
